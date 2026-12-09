@@ -1,6 +1,6 @@
 # Anti-Turtle Anti-Pattern Library
 
-Version 1.1.1. 33 entries: T thinking 6 / E expression 11 / P over-engineering 9 / X execution 7.
+Version 1.1.2. 33 entries: T thinking 6 / E expression 11 / P over-engineering 9 / X execution 7.
 
 **How to use this library**: Words and sentence patterns are clues; the real test is the context and the task. The principle: pick the simplest implementation that fully satisfies the task goal, the real-world scenario, and the project's existing conventions. In a focused audit, look at the concrete behavior. Matching a clue does not, by itself, make behavior defensive — each entry's "preserve" note marks the legitimate use, so you do not over-correct. Do not adopt blanket word bans (the "kill all adverbs" / "no em dashes" school of prose dogma); English clues are folded into the patterns they belong to.
 

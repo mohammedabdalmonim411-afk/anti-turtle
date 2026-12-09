@@ -3,14 +3,14 @@ name: anti-turtle
 description: "Curbs over-defensive behavior in AI agents across thinking, judgment, coding, execution, writing, and final deliverables: imaginary rebuttals, unsolicited caveats, redundant re-checking, scope creep, over-engineering, leftover process notes, and over-explaining. Use when a user complains that output is hedged, padded, or over-cautious, or for a focused audit, review, or behavior fix. Built on Occam's razor and minimal sufficiency. 反防御治理：治理 AI Agent 的过度限定、假想反驳、重复验证、范围扩张、过度工程、过程留痕与过度解释；用于专项治理、审计与行为修正。遵循奥卡姆剃刀与最小充分性。"
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Anti-Turtle
 
 Keep AI agents from overthinking, overengineering, overexplaining, and overdefending. Anti-Turtle curbs defensive behavior across the whole workflow — from understanding a task to delivering the result — so the agent's effort goes into solving the actual problem, catching real errors, and getting the task done. The guiding principle is **Occam's razor**: do what is sufficient, and no more. Match the depth of your analysis to the complexity of the task.
 
-Platform-agnostic, with zero runtime dependencies. This file is the source of truth for the core rules.
+Built primarily for GPT-6.2, especially Astra; the rules are model-agnostic and work with any Agent Skills compatible platform. Zero runtime dependencies. This file is the source of truth for the core rules.
 
 ## Core rules
 

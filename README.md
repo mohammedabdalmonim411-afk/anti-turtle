@@ -1,31 +1,36 @@
 # 🐢 Anti-Turtle
 
-**Stop AI agents from overthinking, overengineering, overexplaining, and overdefending.**
+**Stop GPT-6.2 from overthinking, overengineering, overexplaining, and overdefending.**
+
+Built primarily for GPT-6.2, especially Astra. Designed for any AI agent that turns simple tasks into defensive reasoning, unnecessary engineering, and endless verification.
+
+**专治 GPT-6.2 披甲龙龟模式。让 AI 专注于解决问题，而非过度防御。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-spec%20compatible-2ea44f)](https://agentskills.io/specification)
+[![Built for GPT-6.2](https://img.shields.io/badge/built%20for-GPT--6.2%20Astra-8a2be2)](#why-anti-turtle)
 [![Zero dependencies](https://img.shields.io/badge/runtime%20dependencies-0-lightgrey)](#design-notes)
 
-Anti-Turtle is a platform-agnostic [Agent Skill](https://agentskills.io/specification) that curbs defensive behavior across the whole workflow — from understanding a task to delivering the result. It keeps the agent's effort on solving the actual problem, catching real errors, and getting the task done, guided by **Occam's razor**: do what is sufficient, and no more.
+Anti-Turtle is an [Agent Skill](https://agentskills.io/specification) born from hands-on GPT-6.2 agent work — especially Astra — and a large body of real agent task cases. It curbs over-defensive behavior across the **whole behavior chain**: thinking, judgment, execution, coding, and final expression. The rules are model-agnostic, so they help any agent, but GPT-6.2 is the primary target. The guiding principle is **Occam's razor**: do what is sufficient, and no more.
 
-No runtime dependencies. One skill file, one reference library. Works with Claude Code, Codex, Cursor, and [75+ other agents](https://github.com/vercel-labs/skills/blob/HEAD/docs/agents.md).
+No runtime dependencies. One skill file, one reference library. Built on the Agent Skills specification, so it works with any compatible agent — Claude Code, Codex, Cursor, and others.
 
 ---
 
-## The problem
+## Why Anti-Turtle
 
-You ask for a small fix. The agent comes back with a compatibility layer, three new test files, a refactor of neighboring code, and a paragraph explaining why it *didn't* do the thing you didn't ask for. Sound familiar?
+GPT-6.2 — Astra in particular — is a capable model that, in real agent work, often armors itself like a turtle: it over-defends instead of solving the problem. Anti-Turtle was built to govern exactly these behaviors:
 
-Over-defensive agents tend to:
+- 🧠 **Over-defensive reasoning** — thinking aimed at avoiding mistakes rather than finishing the task.
+- 🥊 **Imaginary rebuttals** — shadowboxing objections nobody raised.
+- 🏗️ **Overengineering** — compatibility layers, fallbacks, abstractions, and tests nobody asked for.
+- 🧑‍🏫 **Overexplaining** — defining common terms for expert readers.
+- 🪶 **Unnecessary hedging and caveats** — qualifiers and disclaimers that carry no information.
+- 🔁 **Redundant verification and execution** — re-checking settled facts, re-running confirmed steps.
+- 📈 **Scope creep** — delivering well beyond the declared boundary.
+- 📝 **Revision history leaking into deliverables** — shipping "v2 (now without scallions)" instead of the current design.
 
-- 🔁 **Re-check settled facts** — "let me verify once more" long after the answer is confirmed.
-- 🏗️ **Overengineer** — fallbacks for impossible cases, abstractions for imaginary futures, tests nobody asked for.
-- 🪶 **Over-hedge** — "it's worth noting that, strictly speaking, this may possibly..." instead of a plain answer.
-- 🧑‍🏫 **Over-explain** — defining common terms for expert readers.
-- 📝 **Leak process into the product** — shipping "v2 (now without scallions)" instead of just the current recipe.
-- 🛑 **Quit early or never stop** — crying "blocked" on trivia, or keeps polishing after the task is accepted.
-
-Anti-Turtle names these patterns, gives each a before/after example and a *preserve* boundary, and turns them into a small set of rules you can run every day.
+**How it differs from a humanizer.** A humanizer-style skill polishes prose after the fact. Anti-Turtle governs the entire chain that produces the prose — what the agent thinks, decides, builds, runs, and finally says — so the defensiveness is removed at the source, not just rewritten at the end.
 
 ## Quick install
 
@@ -125,11 +130,13 @@ anti-turtle/
 
 ## 中文简介
 
-**🐢 Anti-Turtle —— 让 AI Agent 不再过度思考、过度工程、过度解释、过度防御。**
+**🐢 Anti-Turtle —— 专治 GPT-6.2 披甲龙龟模式。让 AI 专注于解决问题，而非过度防御。**
 
-Anti-Turtle 是一个跨平台、零运行依赖的 [Agent Skill](https://agentskills.io/specification)，治理 AI Agent 从任务理解到最终交付全过程中的过度防御行为：假想反驳、无端限定、重复验证、范围扩张、过度工程、过程留痕污染、过度解释。最高原则是奥卡姆剃刀——以最小充分性约束思考、行动和表达，分析深度由任务复杂度决定。
+Anti-Turtle 源于对 GPT-6.2（尤其是 Astra）的实际 Agent 使用体验与大量真实任务案例，治理从思考、判断、执行、编程到最终表达的**完整行为链**中的过度防御行为：过度防御性思考、假想反驳与虚空打靶、过度工程、过度解释、无意义的限定与免责、重复验证与冗余执行、任务范围膨胀、纠错历史污染最终产物。
 
-**典型痛点**：让它改一个小功能，回来却带着兼容层、三个新测试文件、相邻代码重构，以及一段解释它为什么没做你没要求的事。
+**与普通 Humanizer 的区别**：Humanizer 类技能只在事后润色文字；Anti-Turtle 治理产生文字的整条行为链——想什么、判断什么、建什么、跑什么、最终说什么——从源头去除防御性，而非只在末端改写。
+
+规则保持模型无关，以 GPT-6.2 为主要治理对象，同时兼容任何符合 [Agent Skills 规范](https://agentskills.io/specification)的模型与平台。最高原则是奥卡姆剃刀——以最小充分性约束思考、行动和表达。
 
 **两种用法**：
 1. **常驻模式**：把 `SKILL.md` 的核心规则合并进你实际使用的 Agent 全局指令（`AGENTS.md`、`CLAUDE.md` 或系统提示），日常每个任务自动生效。
