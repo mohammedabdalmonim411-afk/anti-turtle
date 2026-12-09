@@ -101,11 +101,52 @@ The skill is just a directory with `SKILL.md` at its root — copy or symlink it
 
 **Anti-defensive is not anti-accuracy.** Real risks, established business definitions, necessary verification, error handling, and security boundaries are kept. The library even includes its own reverse failure mode (X7): quitting early, crying "blocked," and over-compressing until meaning is lost.
 
-## Two ways to use it
+## Three governance tiers
 
-**1. Resident mode — everyday governance.** Paste the [core rules](SKILL.md#core-rules) from `SKILL.md` into the global instructions your agent reads (`AGENTS.md`, `CLAUDE.md`, or a system prompt). They apply to every task, no skill loading required. `SKILL.md` is the source of truth.
+Choose the intensity that fits your needs:
 
-**2. Skill mode — focused work.** Invoke Anti-Turtle when output feels hedged or padded, or for an audit, review, or behavior fix. It loads [`references/anti-patterns.md`](references/anti-patterns.md); jump to the relevant T / E / P / X category rather than reading end to end.
+| Tier | What runs | Choose when |
+|---|---|---|
+| **Skill mode** | Loads on demand for audits, reviews, behavior fixes. | Occasional governance; you invoke it. |
+| **Always-on mode** | Core rules pasted into your global instructions (`AGENTS.md`, `CLAUDE.md`, system prompt). | Everyday governance via the normal instruction file. |
+| **Strict mode** | The full strengthened spec forced into the platform's persistent instruction layer. | Persistent over-defense (notably GPT-6.2 Astra) that lighter tiers do not curb. |
+
+**Skill mode.** Invoke Anti-Turtle when output feels hedged or padded, or for an audit/review/fix. It loads [`references/anti-patterns.md`](references/anti-patterns.md); jump to the relevant T/E/P/X category.
+
+**Always-on mode.** Paste the [core rules](SKILL.md#core-rules) into the global instructions your agent reads. They apply to every task, no skill loading required. `SKILL.md` is the source of truth.
+
+**Strict mode.** Force the complete specification — strengthened core rules, suppression list, conflict governance, and all 33 pattern governance points — into the most persistent native instruction layer your platform offers, so it applies to every task, reaches sub-agents, and survives compaction. The ready-to-inject spec, per-platform steps, and evidence are in [`references/strict-mode.md`](references/strict-mode.md).
+
+*Codex (verified).* Set `developer_instructions` in `~/.codex/config.toml` to the complete spec block from `references/strict-mode.md`. This is an additive developer message injected every session — verified on Codex CLI 0.173.0 (a fresh main session and a native spawned sub-agent both carry the full 33-pattern spec). Do **not** use `model_instructions_file`, which overrides the model's built-in instructions and is discouraged by OpenAI.
+
+```toml
+developer_instructions = '''
+<paste the complete spec block from references/strict-mode.md>
+'''
+```
+
+*Other platforms.* Use the adaptation prompt below to let your agent find its own strongest native resident layer.
+
+**Verified vs inferred.** Empirically verified on Codex 0.173.0: `developer_instructions` injection, full-spec presence in a fresh session, and native sub-agent inheritance. Inferred from upstream source (not simulated locally): compaction survival — Codex refreshes developer instructions after compaction (openai/codex #10574, #53872). Mechanisms on other platforms are adapt-per-platform and not all verified.
+
+**Applicable conditions.** Strict Mode suits users who want governance without remembering to invoke it, and models that over-defend under lighter tiers. It adds a persistent instruction block to every session; if you only need occasional governance, prefer Skill or Always-on mode. Anti-defensive is not anti-accuracy — real risks, established definitions, necessary verification, and security boundaries are preserved.
+
+### Generic Strict Mode adaptation prompt
+
+Paste this to your agent to install and adapt Strict Mode to its environment:
+
+```text
+Install the open-source Agent Skill "Anti-Turtle" from https://github.com/mohammedabdalmonim411-afk/anti-turtle and set up Strict Mode, adapting to my actual environment rather than copying steps blindly.
+
+1. Identify my agent platform (Codex / Claude Code / Cursor / other Agent Skills compatible tool) and the strongest NATIVE persistent instruction layer it offers — one re-applied every session, reaching sub-agents, and refreshed after context compaction. Prefer an additive developer/system instruction layer; never replace the model's built-in instructions.
+2. Install the skill by the simplest method (npx skills add mohammedabdalmonim411-afk/anti-turtle, or clone into the platform's skills directory).
+3. Read references/strict-mode.md and inject its COMPLETE spec block into that persistent layer. For Codex, use developer_instructions in ~/.codex/config.toml (verified). For other platforms, choose the equivalent native mechanism and explain your choice.
+4. Keep my existing rules; integrate and de-duplicate, resolving conflicts by task relevance + minimal sufficiency. Do not add files or mechanisms I did not ask for. Show me the config change before applying it.
+5. Verify in a NEW session that the full spec is resident (ask it to name patterns P9 and X7 and the four category counts), and that a sub-agent inherits it. Distinguish what you empirically verified from what you infer from documentation.
+6. Report the mechanism used, the file and key/location holding the spec, and the verification result.
+
+Follow Anti-Turtle's own minimal-sufficiency principle throughout: sufficient, not over-engineered.
+```
 
 ## Structure
 
@@ -115,7 +156,8 @@ anti-turtle/
 ├── SKILL.md              # source of truth: core rules, judgment, boundaries, output contract
 ├── LICENSE               # MIT
 └── references/
-    └── anti-patterns.md  # 33 patterns, T/E/P/X, before/after/preserve cases
+    ├── anti-patterns.md  # 33 patterns, T/E/P/X, before/after/preserve cases
+    └── strict-mode.md    # Strict Mode: complete injectable resident spec + mechanism evidence
 ```
 
 ## Design notes
@@ -138,9 +180,10 @@ Anti-Turtle 源于对 GPT-6.2（尤其是 Astra）的实际 Agent 使用体验�
 
 规则保持模型无关，以 GPT-6.2 为主要治理对象，同时兼容任何符合 [Agent Skills 规范](https://agentskills.io/specification)的模型与平台。最高原则是奥卡姆剃刀——以最小充分性约束思考、行动和表达。
 
-**两种用法**：
-1. **常驻模式**：把 `SKILL.md` 的核心规则合并进你实际使用的 Agent 全局指令（`AGENTS.md`、`CLAUDE.md` 或系统提示），日常每个任务自动生效。
-2. **Skill 模式**：安装并调用 Anti-Turtle 做专项治理、审计与行为修正，按需读取 `references/anti-patterns.md`，按 T/E/P/X 分类定位。
+**三档治理强度**：
+1. **Skill 模式**：安装并调用 Anti-Turtle 做专项治理、审计与行为修正，按需读取 `references/anti-patterns.md`，按 T/E/P/X 分类定位。
+2. **常驻模式**：把 `SKILL.md` 核心规则合并进你实际使用的 Agent 全局指令（`AGENTS.md`、`CLAUDE.md` 或系统提示），日常每个任务自动生效。
+3. **Strict 强制常驻模式**：把完整强化规范（核心规则 + 压制清单 + 冲突治理 + 33 条模式治理要点）注入平台最持久的原生指令层，每会话自动生效、主/子 Agent 继承、上下文压缩后持续有效。Codex 用 `~/.codex/config.toml` 的 `developer_instructions`（已实测，CLI 0.173.0）；完整可注入规范、各平台安装与机制证据见 `references/strict-mode.md`。适合 GPT-6.2 Astra 等轻量治理下仍过度防御的模型。已实测：注入生效、新会话含完整 33 条、原生子 Agent 继承；压缩后持续有效系据上游源码（#10574/#53872）推断，未本地模拟。
 
 **快速安装**：`npx skills add mohammedabdalmonim411-afk/anti-turtle`（Node 22.20+，`-g` 全局、`-a claude-code/codex` 选平台）；或手动克隆到技能目录（Claude Code `~/.claude/skills/`、Codex `~/.agents/skills/`）。
 
