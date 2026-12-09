@@ -28,20 +28,25 @@ Inject the **complete spec block** below into the most persistent, native instru
 
 ### Codex (verified mechanism)
 
-Set `developer_instructions` in `~/.codex/config.toml` to the complete spec block. This is an additive developer message, injected every session.
+Inject the complete spec block into `developer_instructions` in the **effective** Codex config — `$CODEX_HOME/config.toml`, defaulting to `~/.codex/config.toml`. Detect `CODEX_HOME` rather than hardcoding the path. This is an additive developer message, injected every session.
+
+Wrap the spec in explicit block markers so it can be located, version-replaced, and removed without touching the user's other content:
 
 ```toml
 developer_instructions = '''
+# >>> Anti-Turtle v1.2.0 (Strict Mode) >>>
 <paste the complete spec block below>
+# <<< Anti-Turtle <<<
 '''
 ```
 
 - Verified on Codex CLI 0.173.0: the key is recognized (not ignored), the model receives it, and a native spawned sub-agent inherits the full spec.
 - Do **not** use `model_instructions_file` for this: it *overrides* the model's built-in instructions, which OpenAI strongly discourages because it degrades model performance. `developer_instructions` is additive and safe.
 - Register the skill too (for deep-reference cases): add a `[[skills.config]]` entry with `path = ".../anti-turtle/SKILL.md"` and `enabled = true`, and place the skill where Codex discovers it (`~/.agents/skills/anti-turtle`).
-- **Merge, don't stack**: read the user's existing `developer_instructions`, merge the spec in, and de-duplicate. Never append a second copy of the same rules. Resolve only conflicts the user authorizes; leave all other config keys unchanged.
-- **Idempotent & updatable**: re-running the install or updating versions should replace the Anti-Turtle block in place, not accumulate duplicates. A version marker comment (e.g. `# Anti-Turtle v1.2.0`) helps locate and replace the block.
-- **Uninstall / recovery**: keep a copy of the original `developer_instructions` value before editing. To uninstall, restore that prior content (remove the Anti-Turtle block); for a full uninstall also remove the `[[skills.config]]` entry and the skill directory.
+- **Merge, don't stack**: read the user's existing `developer_instructions` and merge the marked block in; de-duplicate. Never append a second copy of the same rules. Resolve only conflicts the user authorizes; leave all other config keys and the user's other instructions unchanged.
+- **Idempotent version replacement**: re-running the install or updating versions replaces the content between the `# >>> Anti-Turtle ... >>>` and `# <<< Anti-Turtle <<<` markers in place (updating the version in the marker), never accumulating duplicates.
+- **Uninstall preserves user content**: to uninstall, remove only the marked Anti-Turtle block; keep everything else in `developer_instructions`, including rules the user added after installing. For a full uninstall also remove the `[[skills.config]]` entry and the skill directory.
+- **Backup for recovery**: before the first edit, save a copy of the original `developer_instructions` value. Use it to recover only if needed; a normal uninstall removes the marked block rather than blindly restoring the original, so the user's later additions are not lost.
 
 ### Other platforms (adapt)
 
@@ -53,8 +58,8 @@ Use the authorized auto-install prompt in the README **Install** section to let 
   - `developer_instructions` is recognized and injected as a model-visible developer message every session.
   - A fresh main session reports the full 33-pattern spec (quoted P9 and X7 verbatim; category counts T6/E11/P9/X7).
   - A native spawned sub-agent inherits the spec (answered P-category count = 9 and the X7 name).
-- **Inferred from upstream source (not empirically simulated here):**
-  - Compaction survival: Codex refreshes developer instructions after compaction — see openai/codex commits `143daad` ("refresh developer instructions after compaction replacement history", #10574) and `cb03f28` ("Refresh model instructions in incremental-tool context windows", #53872, which starts new windows after compaction with the latest instructions). A compaction event was not simulated in the local test; persistence rests on this upstream behavior.
+- **Mechanism inference, supported by upstream source (not empirically simulated locally):**
+  - Compaction persistence: Codex refreshes developer instructions after compaction — see openai/codex commits `143daad` ("refresh developer instructions after compaction replacement history", #10574) and `cb03f28` ("Refresh model instructions in incremental-tool context windows", #53872, which starts new windows after compaction with the latest instructions). The local test did not simulate a compaction event; this persistence is inferred from that upstream behavior, not measured here.
 
 ## Complete spec block (inject verbatim)
 
