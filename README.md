@@ -172,6 +172,7 @@ anti-turtle/
 ## Design notes
 
 - **Minimal sufficiency** — lean global rules; the detailed library loads on demand. Fold into existing clauses rather than stacking new layers.
+- **Anchored to your objective** — work stays anchored to the user's established goal (no silent substitution, scope creep, or raised acceptance bar); thinking turns into concrete progress rather than redefinition or self-justification; missing information is resolved from context, evidence, and project conventions before asking.
 - **No new self-censorship** — rules describe what to do, not loops of forced reflection or self-justification.
 - **No "be concise" stacking** — some models are already terse; over-compressing and stopping too soon are governed too (X7).
 - **Runtime division of labor** — if your platform already guards repetition and operation counts, leave that to it; this skill governs judgment, scope, behavior, and expression.
