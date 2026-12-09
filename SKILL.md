@@ -1,9 +1,9 @@
 ---
 name: anti-turtle
-description: "Curbs over-defensive behavior in AI agents across thinking, judgment, coding, execution, writing, and final deliverables: imaginary rebuttals, unsolicited caveats, redundant re-checking, scope creep, over-engineering, leftover process notes, and over-explaining. Use when a user complains that output is hedged, padded, or over-cautious, or for a focused audit, review, or behavior fix. Built on Occam's razor and minimal sufficiency. 反防御治理：治理 AI Agent 的过度限定、假想反驳、重复验证、范围扩张、过度工程、过程留痕与过度解释；用于专项治理、审计与行为修正。遵循奥卡姆剃刀与最小充分性。"
+description: "Curbs over-defensive behavior in AI agents across thinking, judgment, coding, execution, writing, and final deliverables: imaginary rebuttals, unsolicited caveats, redundant re-checking, scope creep, over-engineering, leftover process notes, and over-explaining. Use when a user complains that output is hedged, padded, or over-cautious, or for a focused audit, review, or behavior fix. Three tiers: Skill, Always-on, and Strict (forced resident via the platform's persistent instruction layer, e.g. Codex developer_instructions). Built on Occam's razor and minimal sufficiency. 反防御治理：治理 AI Agent 的过度限定、假想反驳、重复验证、范围扩张、过度工程、过程留痕与过度解释；用于专项治理、审计与行为修正。提供 Skill、常驻、Strict 强制常驻三档强度。遵循奥卡姆剃刀与最小充分性。"
 license: MIT
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
 ---
 
 # Anti-Turtle
@@ -53,12 +53,13 @@ Shape the output to the task:
 
 Write naturally, in a structure that fits the task.
 
-## Usage
+## Usage — three governance tiers
 
-- **Resident mode**: paste the core rules above into the global instructions your agent actually reads (for example `AGENTS.md`, `CLAUDE.md`, or a system prompt). They then apply to every task, with no need to load this skill.
 - **Skill mode**: install and invoke Anti-Turtle for focused governance, audits, and behavior fixes. Read [references/anti-patterns.md](references/anti-patterns.md) and jump to the relevant T / E / P / X category — you do not need to read it end to end.
+- **Always-on mode**: paste the core rules above into the global instructions your agent actually reads (for example `AGENTS.md`, `CLAUDE.md`, or a system prompt). They then apply to every task, with no need to load this skill.
+- **Strict mode** (Codex's recommended install path): force the complete strengthened specification — core rules, suppression list, conflict governance, and all 33 pattern governance points — into your platform's persistent instruction layer, so it applies to every task, reaches sub-agents, and survives compaction. For Codex this is `developer_instructions` (verified). See [references/strict-mode.md](references/strict-mode.md) for the ready-to-inject spec, the authorized auto-install workflow, merge/idempotency/uninstall, and the verified-vs-inferred evidence. Choose this tier when a model (notably GPT-6.2 Astra) keeps over-defending under the lighter tiers.
 
-See the README for installation (`npx skills add`, or manual placement per platform).
+**Install.** The recommended path is the README's **authorized auto-install prompt**: your agent identifies the platform, explains the impact, obtains your authorization, then installs, integrates, and verifies. For Codex it defaults to Strict Mode (`developer_instructions`), merging with existing config idempotently. `npx skills add` and manual clone install the skill files only; the agent then completes the resident configuration.
 
 Optional companions, not dependencies: for rewriting prose, a humanizer-style skill such as [shuorenhua](https://github.com/MrGeDiao/shuorenhua) (Chinese) or [humanizer](https://github.com/blader/humanizer) (English) can do the editing. This library identifies and judges behavior patterns; it does not duplicate their editing rules.
 
