@@ -12,6 +12,16 @@ Use Strict Mode when a model (notably GPT-6.2 Astra) keeps over-defending even u
 | **Always-on Mode** | The core rules are pasted into your global instructions (`AGENTS.md`, `CLAUDE.md`, system prompt). | Everyday governance via the normal instruction file. |
 | **Strict Mode** | The full strengthened spec below is injected into the platform's persistent instruction layer (for Codex, `developer_instructions`). | Persistent over-defense that lighter tiers do not curb. |
 
+## Authorized auto-install workflow
+
+The recommended install is agent-driven and authorization-gated. The installing agent should:
+
+1. **Inspect** — read the project files and identify the actual platform, model, configuration, and existing rules.
+2. **Plan** — determine the concrete install method for this environment (Codex defaults to Strict Mode via `developer_instructions`).
+3. **Explain** — in natural language, tell the user what Anti-Turtle does, how it persists, the scope of impact, exactly which files/keys will change, and any existing instructions that may need adjusting. The agent organizes this explanation itself based on the actual situation.
+4. **Authorize & install** — wait for explicit user authorization; if existing authorization already covers the actual modification scope, proceed directly. Then install, integrate with existing config, and verify it takes effect.
+5. **Report** — briefly state the final result and how to uninstall / restore the prior config.
+
 ## How to inject (choose the strongest native mechanism)
 
 Inject the **complete spec block** below into the most persistent, native instruction layer your platform offers — one that is re-applied every session, reaches sub-agents, and is refreshed after compaction. Prefer an *additive* developer/system instruction layer over anything that replaces the model's built-in instructions.
@@ -29,10 +39,13 @@ developer_instructions = '''
 - Verified on Codex CLI 0.173.0: the key is recognized (not ignored), the model receives it, and a native spawned sub-agent inherits the full spec.
 - Do **not** use `model_instructions_file` for this: it *overrides* the model's built-in instructions, which OpenAI strongly discourages because it degrades model performance. `developer_instructions` is additive and safe.
 - Register the skill too (for deep-reference cases): add a `[[skills.config]]` entry with `path = ".../anti-turtle/SKILL.md"` and `enabled = true`, and place the skill where Codex discovers it (`~/.agents/skills/anti-turtle`).
+- **Merge, don't stack**: read the user's existing `developer_instructions`, merge the spec in, and de-duplicate. Never append a second copy of the same rules. Resolve only conflicts the user authorizes; leave all other config keys unchanged.
+- **Idempotent & updatable**: re-running the install or updating versions should replace the Anti-Turtle block in place, not accumulate duplicates. A version marker comment (e.g. `# Anti-Turtle v1.2.0`) helps locate and replace the block.
+- **Uninstall / recovery**: keep a copy of the original `developer_instructions` value before editing. To uninstall, restore that prior content (remove the Anti-Turtle block); for a full uninstall also remove the `[[skills.config]]` entry and the skill directory.
 
 ### Other platforms (adapt)
 
-Use the generic adaptation prompt in the README to let your agent find its own strongest native resident layer (system prompt, global instructions, or developer message) and inject the spec there. Mechanisms on platforms other than Codex are **not all empirically verified** — treat them as adapt-per-platform.
+Use the authorized auto-install prompt in the README **Install** section to let your agent find its own strongest native resident layer (system prompt, global instructions, or developer message) and inject the spec there. Mechanisms on platforms other than Codex are **not all empirically verified** — treat them as adapt-per-platform.
 
 ## Evidence: verified vs inferred
 
@@ -80,7 +93,7 @@ Occam's razor and minimal sufficiency. Think to solve the real problem and compl
 - Over-clarification and unnecessary user confirmation.
 
 ## Boundary (anti-defensive is not anti-accuracy)
-Factual accuracy, real authorization, security boundaries, and verification the task genuinely needs are normal work requirements — keep them. Conditions affecting judgment, established business definitions, and real risks are stated as usual. Report real blockers honestly; do not quit early or strip meaning. Do not stack "be concise": over-compression, premature stopping, and false blocking are equally governed (see X7). Leave mechanical repetition and operation counting to the platform's runtime guards; this spec governs judgment, scope, behavior, and expression.
+Factual accuracy, real authorization, security boundaries, and verification the task genuinely needs are normal work requirements — keep them. Conditions affecting judgment, established business definitions, and real risks are stated as usual. Report real blockers honestly; do not quit early or strip meaning. Do not stack "be concise": over-compression, premature stopping, and false blocking are equally governed (see X7). Leave mechanical repetition and operation counting to the platform's runtime guards; this spec governs judgment, scope, behavior, and expression. It governs user-configurable task behavior, thinking direction, engineering implementation, and expression, and preserves the platform's native permission, authorization, and security mechanisms.
 
 ## Conflict governance
 This spec is the unified principle for task execution and expression. When it conflicts with other global/project/domain-skill/sub-agent instructions, resolve by task relevance + minimal sufficiency; integrate existing rules and remove duplication and conflict. Do not chase perfect understanding, exhaustively enumerate risks, re-confirm settled matters, hunt for imaginary counterexamples, or force self-censorship. Keep independent judgment of the user's proposals, but only around real logical contradictions, factual errors, actual risks, and clearly better alternatives.
